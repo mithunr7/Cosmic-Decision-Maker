@@ -1,0 +1,564 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: white;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated stars background */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.stars::before,
+.stars::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow: 
+        100px 200px white, 300px 100px white, 500px 300px white,
+        700px 150px white, 200px 400px white, 600px 250px white,
+        150px 50px white, 450px 350px white, 800px 100px white,
+        250px 150px white, 550px 450px white, 350px 250px white,
+        50px 300px white, 650px 50px white, 400px 400px white;
+    animation: twinkle 3s infinite;
+}
+
+.stars::after {
+    box-shadow: 
+        200px 100px white, 400px 200px white, 600px 400px white,
+        800px 250px white, 100px 350px white, 500px 150px white,
+        250px 250px white, 550px 350px white, 700px 50px white,
+        150px 450px white, 450px 100px white, 300px 300px white;
+    animation: twinkle 4s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header with glitch effect */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+}
+
+.glitch {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    position: relative;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff; }
+    50% { text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff; }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #a8dadc;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* Mode selector */
+.mode-selector {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.mode-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(10px);
+}
+
+.mode-btn .emoji {
+    font-size: 2rem;
+}
+
+.mode-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+/* Decision modes */
+.decision-mode {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    min-height: 500px;
+}
+
+.decision-mode.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Magic 8-Ball */
+.magic-ball {
+    width: 300px;
+    height: 300px;
+    margin: 30px auto;
+    background: radial-gradient(circle at 30% 30%, #1a1a1a, #000);
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 0 50px rgba(255, 255, 255, 0.1);
+}
+
+.magic-ball:hover {
+    transform: scale(1.05);
+}
+
+.magic-ball.shaking {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+.ball-shine {
+    position: absolute;
+    top: 20px;
+    left: 50px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+    border-radius: 50%;
+}
+
+.ball-window {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 70px solid #667eea;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    padding-top: 20px;
+}
+
+/* Wheel */
+.wheel-container {
+    position: relative;
+    margin: 30px auto;
+    width: 400px;
+    height: 400px;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    color: #ff006e;
+    z-index: 10;
+    filter: drop-shadow(0 0 10px #ff006e);
+}
+
+#wheelCanvas {
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+#wheelCanvas.spinning {
+    animation: spin 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(1800deg); }
+}
+
+.wheel-controls {
+    margin-top: 30px;
+}
+
+#wheelInput {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 10px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+#wheelInput::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.wheel-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    min-height: 50px;
+}
+
+.option-tag {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 8px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.remove-option {
+    cursor: pointer;
+    font-weight: bold;
+    opacity: 0.7;
+}
+
+.remove-option:hover {
+    opacity: 1;
+}
+
+/* Coin */
+.coin {
+    width: 200px;
+    height: 200px;
+    margin: 30px auto;
+    position: relative;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.coin-side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.heads {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #1a1a2e;
+}
+
+.tails {
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+    color: #1a1a2e;
+    transform: rotateY(180deg);
+}
+
+.coin.flipping {
+    animation: flip 1s ease-in-out;
+}
+
+@keyframes flip {
+    0% { transform: rotateY(0); }
+    100% { transform: rotateY(1800deg); }
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+}
+
+.stat-label {
+    opacity: 0.7;
+    margin-right: 10px;
+}
+
+/* Dice */
+.dice-selector {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.dice-type-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.dice-type-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.dice-type-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #00ffff;
+}
+
+.dice-display {
+    width: 200px;
+    height: 200px;
+    margin: 30px auto;
+    perspective: 1000px;
+}
+
+.dice-face {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff006e 0%, #ff4d94 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    font-weight: bold;
+    box-shadow: 0 10px 40px rgba(255, 0, 110, 0.5);
+    transform-style: preserve-3d;
+}
+
+.dice-face.rolling {
+    animation: roll 0.6s ease-out;
+}
+
+@keyframes roll {
+    0% { transform: rotateX(0) rotateY(0); }
+    100% { transform: rotateX(720deg) rotateY(720deg); }
+}
+
+/* Yes/No/Maybe */
+.yesno-container {
+    margin: 30px auto;
+}
+
+.yesno-orb {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 50px rgba(102, 126, 234, 0.8);
+}
+
+.orb-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.orb-text {
+    font-size: 5rem;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.yesno-orb.revealing {
+    animation: reveal 0.8s;
+}
+
+@keyframes reveal {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.question-input {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    margin: 20px auto;
+    display: block;
+    text-align: center;
+}
+
+.question-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Common elements */
+.instruction {
+    font-size: 1.2rem;
+    color: #a8dadc;
+    margin: 20px 0;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #ff006e 0%, #ff4d94 100%);
+    border: none;
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 20px auto;
+    display: block;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(255, 0, 110, 0.4);
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 0, 110, 0.6);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.answer {
+    margin-top: 30px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    min-height: 60px;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+    animation: fadeIn 0.5s;
+}
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    color: #a8dadc;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .glitch {
+        font-size: 1.8rem;
+    }
+    
+    .mode-selector {
+        gap: 5px;
+    }
+    
+    .mode-btn {
+        padding: 10px 15px;
+    }
+    
+    .magic-ball, .wheel-container {
+        width: 250px;
+        height: 250px;
+    }
+    
+    #wheelCanvas {
+        width: 300px;
+        height: 300px;
+    }
+}

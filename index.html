@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Cosmic Decision Maker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <header>
+            <h1 class="glitch" data-text="🌟 COSMIC DECISION MAKER">🌟 COSMIC DECISION MAKER</h1>
+            <p class="subtitle">Let the universe decide your fate</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="magic8">
+                <span class="emoji">🔮</span>
+                <span>Magic 8-Ball</span>
+            </button>
+            <button class="mode-btn" data-mode="wheel">
+                <span class="emoji">🎡</span>
+                <span>Spin Wheel</span>
+            </button>
+            <button class="mode-btn" data-mode="coin">
+                <span class="emoji">🪙</span>
+                <span>Flip Coin</span>
+            </button>
+            <button class="mode-btn" data-mode="dice">
+                <span class="emoji">🎲</span>
+                <span>Roll Dice</span>
+            </button>
+            <button class="mode-btn" data-mode="yesno">
+                <span class="emoji">❓</span>
+                <span>Yes/No/Maybe</span>
+            </button>
+        </div>
+
+        <!-- Magic 8-Ball Mode -->
+        <div id="magic8" class="decision-mode active">
+            <div class="magic-ball" id="magicBall">
+                <div class="ball-shine"></div>
+                <div class="ball-window">
+                    <div class="triangle">8</div>
+                </div>
+            </div>
+            <p class="instruction">Click the ball and ask your question...</p>
+            <div class="answer" id="magic8Answer"></div>
+        </div>
+
+        <!-- Spin Wheel Mode -->
+        <div id="wheel" class="decision-mode">
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+            </div>
+            <div class="wheel-controls">
+                <input type="text" id="wheelInput" placeholder="Add option (press Enter)">
+                <div class="wheel-options" id="wheelOptions"></div>
+                <button class="action-btn" id="spinBtn">🎡 SPIN THE WHEEL</button>
+            </div>
+            <div class="answer" id="wheelAnswer"></div>
+        </div>
+
+        <!-- Coin Flip Mode -->
+        <div id="coin" class="decision-mode">
+            <div class="coin" id="coinElement">
+                <div class="coin-side heads">HEADS</div>
+                <div class="coin-side tails">TAILS</div>
+            </div>
+            <button class="action-btn" id="flipBtn">🪙 FLIP THE COIN</button>
+            <div class="answer" id="coinAnswer"></div>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Heads:</span>
+                    <span id="headsCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tails:</span>
+                    <span id="tailsCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dice Roll Mode -->
+        <div id="dice" class="decision-mode">
+            <div class="dice-selector">
+                <button class="dice-type-btn active" data-sides="6">🎲 D6</button>
+                <button class="dice-type-btn" data-sides="10">🔟 D10</button>
+                <button class="dice-type-btn" data-sides="20">🎯 D20</button>
+                <button class="dice-type-btn" data-sides="100">💯 D100</button>
+            </div>
+            <div class="dice-display" id="diceDisplay">
+                <div class="dice-face">?</div>
+            </div>
+            <button class="action-btn" id="rollBtn">🎲 ROLL THE DICE</button>
+            <div class="answer" id="diceAnswer"></div>
+        </div>
+
+        <!-- Yes/No/Maybe Mode -->
+        <div id="yesno" class="decision-mode">
+            <div class="yesno-container">
+                <div class="yesno-orb" id="yesnoOrb">
+                    <div class="orb-glow"></div>
+                    <div class="orb-text">?</div>
+                </div>
+            </div>
+            <input type="text" id="yesnoQuestion" placeholder="Ask your question..." class="question-input">
+            <button class="action-btn" id="yesnoBtn">✨ REVEAL ANSWER</button>
+            <div class="answer" id="yesnoAnswer"></div>
+        </div>
+
+        <footer>
+            <p>✨ Made with cosmic energy and questionable life choices ✨</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
